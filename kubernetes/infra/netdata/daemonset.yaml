@@ -14,6 +14,7 @@ spec:
       labels:
         app: netdata
     spec:
+      serviceAccountName: netdata
       hostNetwork: true
       hostPID: true
       dnsPolicy: ClusterFirstWithHostNet
@@ -38,6 +39,8 @@ spec:
             seccompProfile:
               type: Unconfined
           env:
+            - name: NETDATA_EXTRA_APK_PACKAGES
+              value: "curl"
             - name: NETDATA_CLAIM_TOKEN
               valueFrom:
                 secretKeyRef:
@@ -55,6 +58,12 @@ spec:
                   key: NETDATA_CLAIM_ROOMS
 
           volumeMounts:
+            # Config file from ConfigMap
+            - name: netdata-config-file
+              mountPath: /etc/netdata/netdata.conf
+              subPath: netdata.conf
+
+            # Netdata workspace (host storage)
             - name: netdataconfig
               mountPath: /etc/netdata
             - name: netdatalib
@@ -62,9 +71,11 @@ spec:
             - name: netdatacache
               mountPath: /var/cache/netdata
 
+            # System mount files
             - name: host-root
               mountPath: /host/root
               readOnly: true
+              mountPropagation: HostToContainer
             - name: host-passwd
               mountPath: /host/etc/passwd
               readOnly: true
@@ -91,6 +102,9 @@ spec:
               readOnly: true
 
       volumes:
+        - name: netdata-config-file
+          configMap:
+            name: netdata-config
         - name: netdataconfig
           hostPath:
             path: /var/lib/netdata/config
