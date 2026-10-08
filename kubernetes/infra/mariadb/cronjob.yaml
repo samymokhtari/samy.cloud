@@ -13,6 +13,13 @@ spec:
           containers:
             - name: mariadb-backup
               image: registry.gitlab.com/ix.ai/mariadb-backup:v0.2.6
+              resources:
+                requests:
+                  cpu: "50m"
+                  memory: "64Mi"
+                limits:
+                  cpu: "200m"
+                  memory: "256Mi"
               securityContext:
                 allowPrivilegeEscalation: false
               env:
