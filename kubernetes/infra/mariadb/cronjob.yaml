@@ -53,6 +53,13 @@ spec:
           containers:
             - name: cleanup
               image: alpine
+              resources:
+                requests:
+                  cpu: "50m"
+                  memory: "64Mi"
+                limits:
+                  cpu: "150m"
+                  memory: "256Mi"
               command:
                 - /bin/sh
                 - -c
