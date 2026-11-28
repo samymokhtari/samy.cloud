@@ -13,6 +13,7 @@ spec:
   storageClassName: local-path
   hostPath:
     path: /mnt/data/prometheus
+    type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -22,6 +23,10 @@ metadata:
 spec:
   accessModes:
     - ReadWriteOnce
+  storageClassName: local-path
+  selector:
+    matchLabels:
+      app: prometheus
   resources:
     requests:
       storage: 5Gi
