@@ -24,9 +24,6 @@ spec:
   accessModes:
     - ReadWriteOnce
   storageClassName: local-path
-  selector:
-    matchLabels:
-      app: prometheus
   resources:
     requests:
       storage: 5Gi
